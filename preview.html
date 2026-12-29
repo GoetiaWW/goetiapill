@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goetia Pill · Motion gallery</title>
+<style>
+@font-face{font-family:Thmanyah;src:local("thmanyah sans Regular"),local("thmanyahsans-Regular");font-weight:400}
+@font-face{font-family:Thmanyah;src:local("thmanyah sans Medium"),local("thmanyahsans-Medium");font-weight:500}
+@font-face{font-family:Thmanyah;src:local("thmanyah sans Bold"),local("thmanyahsans-Bold");font-weight:700}
+@font-face{font-family:Thmanyah;src:local("thmanyah sans Black"),local("thmanyahsans-Black");font-weight:900}
+*{box-sizing:border-box}
+body{margin:0;font:400 1rem/1.45 Thmanyah,"Segoe UI",sans-serif;color:#f4eedf;background:#041712;color-scheme:dark}
+button{font:inherit;cursor:pointer;color:inherit;border:0;background:none}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h1,h2,p{margin:0}
+:root{--gold:#f4d397;--ink:#09251d;--soft:#adc6b7;--line:#d7bc7f35}
+body{background:#031510}
+main{max-width:1000px;margin:auto;padding:clamp(12px,3vw,36px)}
+header,header>span,.label,.mark,.demo,.pill,.mark i,.switch,.sign,.tabs,.fold,.icons,.count,.find,.seal,.brand{display:flex;align-items:center}
+header{justify-content:space-between;gap:15px;padding:8px 0 24px}
+header>span{gap:13px}
+header img{width:58px}
+h1{font-size:clamp(28px,4vw,46px);line-height:1;font-weight:900;letter-spacing:-.042em;color:var(--gold)}
+header p{margin:8px 0 0;color:var(--soft)}
+#all{padding:11px 24px;border:1px solid var(--line);border-radius:40px;color:var(--ink);background:var(--gold);font-weight:700;min-height:44px}
+#examples{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.choice{display:block;text-align:start;border:1px solid var(--line);border-radius:16px;overflow:hidden;padding:0;min-width:0;container-type:inline-size;background:#08231c}
+.choice:hover{border-color:#dcb976}
+.label{gap:10px;font-size:clamp(16px,4.7cqw,23px);font-weight:700;line-height:1.2;padding:3.5cqw 5cqw 0}
+.label b{font-weight:500;font-size:.75em;color:#cfae75;font-variant-numeric:tabular-nums}
+.label span{margin-left:auto;font-size:.84em;font-weight:500;color:#d7c396}
+.demo{position:relative;isolation:isolate;height:37cqw;font-size:4.4cqw;justify-content:center;color:var(--gold);overflow:hidden;background:radial-gradient(ellipse at 50% 58%,#154b394d,transparent 68%)}
+.demo *{flex-shrink:0}
+.pill,.switch,.fold,.icons,.seal,.find{justify-content:center;background:linear-gradient(150deg,#163c2d,#09221b 83%);box-shadow:inset 0 0 0 1px #dec89055,0 .45em 1.1em #00100b77}
+.pill,.find,.fold,.sign{border-radius:10em;gap:.48em;padding:.6em 1em}
+.mark{gap:.34em;position:relative;letter-spacing:-.035em;font-weight:700;font-size:1.14em;line-height:1}
+.mark img{width:1.8em;height:1.8em;object-fit:contain;filter:drop-shadow(0 .11em .11em #06100a80)}
+svg{width:1.25em;height:1.25em;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.halo{position:relative;padding:.7em 1.5em;box-shadow:inset 0 0 0 1px #c89c54,inset 0 0 1.15em #efb04b60,0 0 .85em #edbb5f38}
+@property --turn{syntax:"<angle>";inherits:false;initial-value:0deg}
+.halo:before{content:"";position:absolute;inset:-1px;padding:2px;border-radius:inherit;background:conic-gradient(from var(--turn),#ffb34a10,#ffb34a55 40%,#fff1c3 63%,#ffb34a10 75%);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude}
+.orbit{gap:5.2em;padding-top:1.45em}
+.bag{position:relative}
+.bag svg{width:1.7em;height:1.7em}
+.bag:before{position:absolute;content:"";width:4.7em;height:2.8em;right:82%;top:-.9em;border-top:2px dashed #f4d39766;border-radius:50%}
+.fly{position:absolute;right:2.45em;top:-1.55em;width:1.35em;transform:rotate(20deg)}
+.switch{width:10em;height:3.3em;border-radius:5em;justify-content:space-between;padding:0 .35em 0 1.05em;font-weight:700;font-size:1.15em}
+.knob,.tabs i{display:grid;place-items:center;color:var(--ink);border-radius:50%;background:linear-gradient(135deg,#ffecb5,#c59448);box-shadow:0 .25em .5em #0005}
+.knob{width:2.6em;height:2.6em}
+.knob img{width:82%;filter:drop-shadow(0 .08em .08em #58360870)}
+.sign{display:flex;align-items:center;background:#f6d89f;color:#0b261c;font-weight:700}
+.sign .mark{padding-inline-end:.6em;border-inline-end:1px solid #896c3a60}
+.sign .mark img{background:#103528;padding:.18em;border-radius:50%}
+.status{display:grid;width:4em;text-align:center;align-items:center}
+.status span,.icons svg{grid-area:1 / 1}
+.status span:first-child,.icons svg:first-child{opacity:0}
+.tabs,.windows{flex-direction:column;gap:.65em;justify-content:center}
+.tabs>span:last-child{display:flex;gap:.65em}
+.tabs i{width:2.22em;height:2.22em}
+.fold{height:4.35em;width:10.8em;border-radius:.75em;background:linear-gradient(145deg,#275441,#0d3026);position:relative;transform-origin:50% 100%}
+.fold:before{content:"•••";letter-spacing:1px;position:absolute;top:.2em;left:.65em;font-size:.57em}
+.dock{width:3em;height:.23em;background:#f1cc86;border-radius:9px;box-shadow:0 0 .65em #ffd38c88}
+.icons{display:grid;place-items:center;width:2.22em;height:2.22em;border-radius:50%;background:#f4d397;color:var(--ink)}
+.swapping,.checking,.digits{gap:1.1em}
+.count{font-size:1.92em;height:1.25em;overflow:hidden;font-weight:500;line-height:1.25;font-variant-numeric:tabular-nums}
+.count>span{height:1.25em;text-align:center}
+.count i{display:block;font-style:normal;height:1.25em}
+.find{width:13.8em;overflow:hidden;position:relative;justify-content:start;padding-block:.49em}
+.find .mark{font-size:1em;margin-inline-start:.3em}
+.find:after{content:"";height:1em;width:1px;background:var(--gold)}
+.seal{width:2.62em;height:2.62em;border-radius:50%;border:2px solid var(--gold);background:#f4d397;color:var(--ink)}
+.seal svg{width:70%;height:70%;stroke-width:2.7;stroke-dasharray:30}
+@media(max-width:670px){#examples{grid-template-columns:1fr}header{flex-wrap:wrap}header img{width:42px}header p{font-size:14px}#all{padding:8px 16px}}
+@media(prefers-reduced-motion:reduce){button{cursor:default}#all{display:none}}
+@media(prefers-reduced-motion:no-preference){
+.play .halo:before{animation:shine 1.8s both}
+.play .halo{animation:pulse 1.8s both}
+.play .fly{animation:arc 1.8s both}
+.play .bag svg{animation:bump 1.8s both}
+.play .knob{animation:elastic 1.8s both}
+.play .switch>span:first-child{animation:swapSide 1.8s both}
+.play .status span:first-child,.play .icons svg:first-child{animation:out 1.8s both}
+.play .status span:last-child,.play .icons svg:last-child{animation:into 1.8s both}
+.play .tabs i{animation:pop 1s both;animation-delay:calc(.12s * var(--n))}
+.play .fold{animation:genie 2.15s both}
+.play .count>span{animation:roll 1.85s both}
+.play .find{animation:open 1.85s both}
+.play .find .mark,.play .find:after{animation:into 2.1s both}
+.play .seal{animation:fill 1.75s both}
+.play .seal svg{animation:check 1.75s both}
+}
+@keyframes shine{to{--turn:360deg}}
+@keyframes pulse{45%{box-shadow:inset 0 0 1.8em #ffca6faa,0 0 2.3em #d696425e}}
+@keyframes arc{0%,12%{translate:-4.45em 1.85em;scale:.1;opacity:0}28%{opacity:1}43%{translate:-.3em -.3em;scale:1.1}63%,90%{translate:2.34em 1.78em;scale:.35;opacity:0}}
+@keyframes bump{54%,82%{transform:none}65%{transform:scale(1.3) rotate(-9deg)}}
+@keyframes elastic{0%,18%{transform:translateX(-6.7em)}39%{transform:translateX(-3.35em) scale(1.5,.75)}54%{transform:scale(.78,1.16)}69%{transform:scale(1.1,.94)}83%{transform:none}}
+@keyframes swapSide{0%,23%{transform:translateX(2.9em)}34%,43%{opacity:0}60%{transform:none;opacity:1}}
+@keyframes out{0%,17%{opacity:1;transform:none}45%,100%{opacity:0;filter:blur(5px);transform:translateY(-.28em) scale(.8)}}
+@keyframes into{0%,25%{opacity:0;filter:blur(6px);transform:translateY(.3em) scale(.83)}57%,100%{opacity:1;filter:none;transform:none}}
+@keyframes pop{0%,18%{opacity:0;transform:translateY(.95em) scale(.25)}68%{transform:translateY(-.12em) scale(1.12)}100%{opacity:1;transform:none}}
+@keyframes genie{0%,8%,95%,100%{transform:none;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}28%,72%{transform:perspective(9em) rotateX(-43deg) scale(.72,.9);clip-path:polygon(0 0,100% 0,65% 100%,35% 100%)}44%,55%{transform:translateY(.7em) scale(.1,.01);clip-path:polygon(0 0,100% 0,55% 100%,45% 100%)}}
+@keyframes roll{0%,14%{transform:translateY(-300%)}35%{transform:translateY(-200%)}53%{transform:translateY(-100%)}72%{transform:translateY(8%)}88%{transform:translateY(0)}}
+@keyframes open{0%,15%{width:3.25em}63%{width:14.1em}83%{width:13.8em}}
+@keyframes fill{0%,21%{background:transparent;transform:none}35%{transform:scale(.79)}50%{background:var(--gold);transform:scale(1.12)}65%{transform:none}}
+@keyframes check{0%,41%{stroke-dashoffset:30}74%,100%{stroke-dashoffset:0}}
+</style>
+<main>
+<header>
+  <span><img src="assets/goetia.png" alt=""><span><h1>Goetia Pill</h1><p lang="ar" dir="rtl">اضغط على أي حركة لتجربتها، ثم اختر بالأرقام.</p></span></span>
+  <button id="all">Play all</button>
+</header>
+<div id="examples">
+  <button class="choice" aria-label="Play 1. Halo — Edge glow">
+    <span class="label"><b>01</b>Halo<span dir="rtl" lang="ar">وهج الحواف</span></span>
+    <span class="demo " aria-hidden="true"><span class="pill halo"><span class="mark"><img src="assets/goetia.png" alt="">Goetia</span></span></span>
+  </button>
+  <button class="choice" aria-label="Play 2. Orbit — Arc path">
+    <span class="label"><b>02</b>Orbit<span dir="rtl" lang="ar">المسار المقوّس</span></span>
+    <span class="demo orbit" aria-hidden="true"><span class="pill"><span class="mark"><img src="assets/goetia.png" alt="">Goetia</span></span><span class="bag"><svg viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7ZM8 10V6a4 4 0 0 1 8 0v4"/></svg><img class="fly" src="assets/goetia.png" alt=""></span></span>
+  </button>
+  <button class="choice" aria-label="Play 3. Elastic — Squash and stretch">
+    <span class="label"><b>03</b>Elastic<span dir="rtl" lang="ar">التمدد والانكماش</span></span>
+    <span class="demo " aria-hidden="true"><span class="switch"><span>Goetia</span><span class="knob"><img src="assets/goetia.png" alt=""></span></span></span>
+  </button>
+  <button class="choice" aria-label="Play 4. Shift — Text morph">
+    <span class="label"><b>04</b>Shift<span dir="rtl" lang="ar">تحوّل النص</span></span>
+    <span class="demo " aria-hidden="true"><span class="sign"><span class="mark"><img src="assets/goetia.png" alt="">Goetia</span><span class="status"><span lang="ar">حفظ</span><span lang="ar">تم الحفظ</span></span></span></span>
+  </button>
+  <button class="choice" aria-label="Play 5. Ripple — Stagger">
+    <span class="label"><b>05</b>Ripple<span dir="rtl" lang="ar">الظهور المتتابع</span></span>
+    <span class="demo " aria-hidden="true"><span class="tabs"><span class="mark"><img src="assets/goetia.png" alt="">Goetia</span><span><i style="--n:0"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></i><i style="--n:1"><svg viewBox="0 0 24 24"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5"/></svg></i><i style="--n:2"><svg viewBox="0 0 24 24"><path d="M12 20L3.7 12a5.6 5.6 0 0 1 8.3-7 5.6 5.6 0 0 1 8.3 7Z"/></svg></i><i style="--n:3"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></i></span></span></span>
+  </button>
+  <button class="choice" aria-label="Play 6. Genie — Genie effect">
+    <span class="label"><b>06</b>Genie<span dir="rtl" lang="ar">طيّ النافذة</span></span>
+    <span class="demo windows" aria-hidden="true"><span class="fold"><span class="mark"><img src="assets/goetia.png" alt="">Goetia</span></span><span class="dock"></span></span>
+  </button>
+  <button class="choice" aria-label="Play 7. Swap — Icon swap">
+    <span class="label"><b>07</b>Swap<span dir="rtl" lang="ar">تبدّل الأيقونة</span></span>
+    <span class="demo swapping" aria-hidden="true"><span class="mark"><img src="assets/goetia.png" alt="">Goetia</span><span class="icons"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></span></span>
+  </button>
+  <button class="choice" aria-label="Play 8. Counter — Odometer">
+    <span class="label"><b>08</b>Counter<span dir="rtl" lang="ar">دوران الأرقام</span></span>
+    <span class="demo digits" aria-hidden="true"><span class="mark"><img src="assets/goetia.png" alt="">Goetia</span><span class="count">12<span><i>8</i><i>7</i><i>6</i><i>5</i></span></span></span>
+  </button>
+  <button class="choice" aria-label="Play 9. Finder — Icon to search bar">
+    <span class="label"><b>09</b>Finder<span dir="rtl" lang="ar">تمدّد البحث</span></span>
+    <span class="demo " aria-hidden="true"><span class="find"><svg viewBox="0 0 24 24"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5"/></svg><span class="mark"><img src="assets/goetia.png" alt="">Goetia</span></span></span>
+  </button>
+  <button class="choice" aria-label="Play 10. Seal — Ring to check">
+    <span class="label"><b>10</b>Seal<span dir="rtl" lang="ar">دائرة التأكيد</span></span>
+    <span class="demo checking" aria-hidden="true"><span class="mark"><img src="assets/goetia.png" alt="">Goetia</span><span class="seal"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span></span>
+  </button>
+</div>
+</main>
+<script>
+const choices = document.querySelectorAll('.choice');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const intro = document.querySelector('header p');
+const hint = intro.textContent;
+function replay(button) {
+  button.classList.remove('play');
+  void button.offsetWidth;
+  button.classList.add('play');
+}
+for (const button of choices) button.onclick = () => replay(button);
+document.querySelector('#all').onclick = () => choices.forEach(replay);
+function preferences() {
+  intro.textContent = motion.matches ? 'معاينات ثابتة. اختر بالأرقام.' : hint;
+  for (const button of choices) {
+    button.disabled = motion.matches;
+    button.classList.remove('play');
+  }
+}
+motion.onchange = preferences;
+preferences();
+</script>
+</html>

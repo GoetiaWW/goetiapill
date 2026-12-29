@@ -1,0 +1,4 @@
+interface:
+  display_name: "Goetia Pill"
+  short_description: "Choose from ten visual UI transitions"
+  default_prompt: "Use $goetiapill to show me all ten Goetia previews, then wait for my choice before editing."
