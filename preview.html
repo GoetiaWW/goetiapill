@@ -162,7 +162,11 @@ function replay(button) {
   void button.offsetWidth;
   button.classList.add('play');
 }
-for (const button of choices) button.onclick = () => replay(button);
+for (const button of choices) {
+  const arabic = button.querySelector('.label [lang="ar"]').textContent;
+  button.setAttribute('aria-label', button.getAttribute('aria-label') + ' — ' + arabic);
+  button.onclick = () => replay(button);
+}
 document.querySelector('#all').onclick = () => choices.forEach(replay);
 function preferences() {
   intro.textContent = motion.matches ? 'معاينات ثابتة. اختر بالأرقام.' : hint;
